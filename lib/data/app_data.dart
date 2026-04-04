@@ -11,4 +11,7 @@ class AppData {
   void _initialize() {}
 
   RunMode runMode = version.appRunModus;
+
+  static DateTime defaultStartDate = DateTime(2025, 1, 1);
+  static final DateTime defaultStartEndDate = DateTime(2035, 12, 31);
 }

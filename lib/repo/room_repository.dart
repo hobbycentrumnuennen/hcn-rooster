@@ -45,10 +45,12 @@ class RoomRepository {
   /// Create a new room
   Future<String> createRoom(Room room) async {
     try {
-      final DocumentReference docRef = await _firestore
-          .collection(_getCollectionName())
-          .add(room.toMap());
-      return docRef.id;
+      CollectionReference colRef = _firestore.collection('rooms');
+
+      Map<String, dynamic> map = room.toMap();
+      await colRef.doc(room.id).set(map);
+
+      return room.id;
     } catch (e) {
       log('Error creating room: $e');
       rethrow;

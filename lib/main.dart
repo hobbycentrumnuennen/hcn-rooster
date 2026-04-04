@@ -1,18 +1,19 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:hcn_rooster/firebase_options.dart';
 import 'screens/weekly_schedule_screen.dart';
 
 // Note: You must run 'flutterfire configure' to generate firebase_options.dart
-// import 'firebase_options.dart'; 
+// import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   String? firebaseError;
   try {
-    // If firebase_options.dart is generated, uncomment import and use:
-    // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    await Firebase.initializeApp();
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
   } catch (e) {
     firebaseError = e.toString();
     debugPrint("Firebase initialization failed: $e");
@@ -34,8 +35,8 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      home: firebaseError != null 
-          ? ErrorScreen(error: firebaseError!) 
+      home: firebaseError != null
+          ? ErrorScreen(error: firebaseError!)
           : const WeeklyScheduleScreen(),
     );
   }

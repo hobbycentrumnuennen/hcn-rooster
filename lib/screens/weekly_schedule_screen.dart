@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hcn_rooster/model/app_models.dart';
+import 'package:hcn_rooster/screens/admin_page.dart';
 import 'package:hcn_rooster/service/dbs.dart';
 import 'package:intl/intl.dart';
 
@@ -62,6 +63,14 @@ class _WeeklyScheduleScreenState extends State<WeeklyScheduleScreen> {
               setState(() {
                 _currentWeekStart = _getStartOfWeek(DateTime.now());
               });
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.admin_panel_settings),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (context) => const AdminPage()),
+              );
             },
           ),
         ],

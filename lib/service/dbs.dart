@@ -6,4 +6,7 @@ abstract class Dbs {
 
   Future<String> createRoom(Room room);
   Future<List<Room>> getAllRooms();
+
+  Future<String> createActivity(Activity activity);
+  Future<List<Activity>> getAllActivities();
 }
